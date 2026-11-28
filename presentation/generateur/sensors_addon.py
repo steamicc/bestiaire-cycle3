@@ -1,10 +1,13 @@
-# capteurs intégrés de la STeaMi (positions : fichiers de fabrication, vue de face, mm, y vers le haut)
+# capteurs intégrés de la STeaMi V1c (positions : fichiers de fabrication, vue de face, mm, y vers le haut)
+# Sur la V1c, un seul BME280 (U14) remplace le WSEN-PADS et le WSEN-HIDS des V1a et V1b ; sa position vient du plan
+# d'assemblage de l'indice C, le fichier de placement ne le listant pas. L'APDS-9960 n'équipe que les V1a et V1b :
+# sa face vaut 'v1ab', il n'est donc pas dessiné sur la carte.
 SENS={ # clé : (couleur, fond pâle, nom, référence, face, x, y) — palette jaune, pêche, violet, bleu
- 'lum': ('#E8703A','#FFE6D9','Lumière et couleur','APDS-9960','avant',13.3,18.61),
- 'pres':('#2F8FE0','#DDEEFF','Pression','WSEN-PADS','avant',18.96,12.31),
+ 'lum': ('#E8703A','#FFE6D9','Lumière et couleur','APDS-9960','v1ab',13.3,18.61),
+ 'pres':('#2F8FE0','#DDEEFF','Pression','BME280','avant',17.2,14.9),
  'dist':('#2F8FE0','#DDEEFF','Distance','VL53L1X','avant',21.75,7.37),
  'mic': ('#B98A1E','#FFF4C7','Microphone','IMP34DT05','avant',16.02,-20.38),
- 'hts': ('#7B55D6','#ECE4FF','Température et humidité','WSEN-HIDS','dos',0,-22),
+ 'hts': ('#7B55D6','#ECE4FF','Température et humidité','BME280','avant',17.2,14.9),
  'imu': ('#B98A1E','#FFF4C7','Accéléromètre et gyroscope','ISM330DL','dos',-2.5,0),
  'mag': ('#E8703A','#FFE6D9','Magnétomètre','LIS2MDL','dos',2.5,0),
 }
@@ -25,7 +28,7 @@ def board_view(face,k=3.0):
     else:
         for x,y in ((8.7,-23.3),(-8.7,-23.3),(14.0,9.45),(-14.0,9.45)): p=Fx(x,y); o+=f'<circle cx="{p[0]}" cy="{p[1]}" r="{2.6*k}" fill="#B9C0C5"/>'
         p=Fx(0,-10.5); o+=f'<rect x="{p[0]-4.2*k}" y="{p[1]-4.2*k}" width="{8.4*k}" height="{8.4*k}" rx="4" fill="#3A3F44"/>'
-    LAB={'lum':(12,40),'pres':(40,24),'dist':(42,6),'mic':(40,-24),'hts':(0,-36),'imu':(-24,14),'mag':(24,14)}
+    LAB={'lum':(12,40),'pres':(40,24),'dist':(42,6),'mic':(40,-24),'hts':(24,40),'imu':(-24,14),'mag':(24,14)}
     for key,v in SENS.items():
         if v[4]!=face: continue
         p=Fx(v[5],v[6]); q=Fx(*LAB[key]); n=list(SENS).index(key)+1
@@ -37,4 +40,5 @@ def sensor_card(key):
     c,pale,name,ref,face,x,y=SENS[key]; n=list(SENS).index(key)+1
     meds=''.join(med(a) for a in USES[key])
     return (f'<div class="scard2" style="--c:{c};--pale:{pale}"><span class="sn">{n}</span><div class="sbody"><b>{name}</b>'
-            f'<span class="sref">{ref} · {"face avant" if face=="avant" else "au dos"}</span><em>Intégré à la STeaMi</em></div><span class="pm">{meds}</span></div>')
+            f'<span class="sref">{ref} · {"V1a et V1b" if face=="v1ab" else "face avant" if face=="avant" else "au dos"}</span>'
+            f'<em>{"Absent de la V1c" if face=="v1ab" else "Intégré à la STeaMi"}</em></div><span class="pm">{meds}</span></div>')

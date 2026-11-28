@@ -26,10 +26,10 @@ Les écarts entre ces trois lectures font naître les questions à explorer en c
 
 | Animal | Comportement | Capteur intégré | Grandeur |
 |---|---|---|---|
-| L'abeille | Perception particulière des couleurs des fleurs | APDS-9960 | Couleur |
-| Le crocodile | Thermorégulation comportementale | WSEN-HIDS | Température |
-| La chouette | Vision adaptée à la faible lumière | APDS-9960 | Éclairement |
-| La rainette | Sensibilité à l'humidité du milieu | WSEN-HIDS | Humidité |
+| L'abeille | Perception particulière des couleurs des fleurs | APDS-9960 (V1a, V1b) | Couleur |
+| Le crocodile | Thermorégulation comportementale | BME280 | Température |
+| La chouette | Vision adaptée à la faible lumière | APDS-9960 (V1a, V1b) | Éclairement |
+| La rainette | Sensibilité à l'humidité du milieu | BME280 | Humidité |
 | La chauve-souris | Estimation des distances par écholocation | VL53L1X | Distance |
 | Le fennec | Perception de sons faibles | IMP34DT05 | Niveau sonore |
 
@@ -37,6 +37,26 @@ Le martinet (pression), le chat (mouvement) et la tortue caouanne (orientation e
 pourront rejoindre le bestiaire dans un second temps.
 
 Tous ces capteurs sont **intégrés à la carte** : aucun câblage n'est nécessaire.
+
+**Avec une carte V1c**, seule version diffusée aujourd'hui : le BME280 mesure à lui seul la température,
+l'humidité et la pression (le WSEN-HIDS et le WSEN-PADS n'équipent que les V1a et V1b). La V1c n'a pas de
+capteur de lumière ni de couleur : l'APDS-9960 n'existe que sur les V1a et V1b. Avec une V1c, l'abeille, la
+chouette et la mesure de lumière de la tortue caouanne ne sont donc pas réalisables avec les seuls capteurs
+de la carte.
+
+Pour les mener avec une V1c, brancher sur l'un de ses connecteurs Qwiic/STEMMA QT (J3 ou J4) un module
+APDS-9960 au même format : c'est la même puce que sur les V1a et V1b, donc le même pilote `apds9960`, à la
+même adresse (0x39). Il suffit de passer à ce pilote le bus du connecteur, l'I2C3 (SCL : PC0, SDA : PC1), car
+les fonctions `Light` et `Color` de la bibliothèque `steami` ne lisent que le bus interne de la carte (I2C1) :
+
+- en MicroPython : `capteur = uAPDS9960(I2C(3))`, après `from machine import I2C` et
+  `from apds9960 import uAPDS9960` ;
+- en Arduino : `SteamiAPDS9960 capteur(Wire);`, puis `Wire.begin();` avant `capteur.begin();` (sur la STeaMi,
+  `Wire` est le bus du connecteur Qwiic).
+
+Le branchement est décrit sur la page
+[Connecteur STEMMA/Qwiic](https://wiki.steami.cc/docs/hardware/main-components/connectors/stemma-qwiic) du
+wiki STeaMi.
 
 ## Trois exemples d'investigation
 
