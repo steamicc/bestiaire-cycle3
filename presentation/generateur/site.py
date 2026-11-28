@@ -8,15 +8,15 @@ import math
 ST={'cit':('#4452C4','#D9E1FF','Citoyenneté et données'),'env':('#1E8F4E','#CDF3D6','Environnement et Bien-être'),
     'mob':('#D24A45','#FFD9D2','Mobilité et Transport'),'ene':('#E0A92B','#FFEAA8','Énergie et confort thermique'),'ia':('#A3259B','#F8D5F3','Intelligence Artificielle')}
 A=[ # six sentinelles de départ — clé, nom, trait, capteur, ref, grandeur, question, période, clé capteur
- ('abeille','L’abeille','Elle perçoit l’ultraviolet, le bleu et le vert, mais ne distingue pas le rouge.','Couleur','APDS-9960','Composantes rouge, verte et bleue','Peut-on apprendre à la carte à reconnaître les couleurs des fleurs qu’une abeille visiterait ?','Jour','lum'),
- ('martinet','Le martinet','Il vit presque toujours en vol et contourne les dépressions orageuses.','Pression atmosphérique','WSEN-PADS','Pression (hPa)','La pression baisse-t-elle avant un orage ?','Jour','pres'),
- ('crocodile','Le crocodile','Ectotherme, il se chauffe au soleil sur les pierres ; la température du nid détermine le sexe des petits.','Température','WSEN-HIDS','Température (°C)','Quels sols de la cour gardent la chaleur du soleil la nuit ?','Jour','hts'),
+ ('abeille','L’abeille','Elle perçoit l’ultraviolet, le bleu et le vert, mais ne distingue pas le rouge.','Couleur','APDS-9960 (V1a, V1b)','Composantes rouge, verte et bleue','Peut-on apprendre à la carte à reconnaître les couleurs des fleurs qu’une abeille visiterait ?','Jour','lum'),
+ ('martinet','Le martinet','Il vit presque toujours en vol et contourne les dépressions orageuses.','Pression atmosphérique','BME280','Pression (hPa)','La pression baisse-t-elle avant un orage ?','Jour','pres'),
+ ('crocodile','Le crocodile','Ectotherme, il se chauffe au soleil sur les pierres ; la température du nid détermine le sexe des petits.','Température','BME280','Température (°C)','Quels sols de la cour gardent la chaleur du soleil la nuit ?','Jour','hts'),
  ('chat','Le chat','Son oreille interne perçoit la gravité et les rotations : c’est le réflexe de redressement.','Accéléromètre et gyroscope','ISM330DL','Accélération (m/s²), rotation (°/s)','Comment mesurer une chute ou un mouvement, comme le fait l’oreille interne du chat ?','Crépuscule','imu'),
- ('chouette','La chouette','Sa vision est adaptée à la très faible lumière : elle chasse au crépuscule et la nuit.','Lumière','APDS-9960','Éclairement','À quelle heure la nuit commence-t-elle réellement ?','Nuit','lum'),
- ('rainette','La rainette','Sa peau perméable doit rester humide ; elle est active par les nuits humides.','Humidité','WSEN-HIDS','Humidité relative (%)','L’air est-il plus humide la nuit que le jour ?','Nuit','hts'),
+ ('chouette','La chouette','Sa vision est adaptée à la très faible lumière : elle chasse au crépuscule et la nuit.','Lumière','APDS-9960 (V1a, V1b)','Éclairement','À quelle heure la nuit commence-t-elle réellement ?','Nuit','lum'),
+ ('rainette','La rainette','Sa peau perméable doit rester humide ; elle est active par les nuits humides.','Humidité','BME280','Humidité relative (%)','L’air est-il plus humide la nuit que le jour ?','Nuit','hts'),
  ('chauvesouris','La chauve-souris','Par écholocation, elle estime une distance à partir du délai de retour de l’écho.','Distance (temps de vol)','VL53L1X','Distance (mm)','Combien de passages la nuit, comparée au jour ?','Nuit','dist'),
  ('fennec','Le fennec','Ses très grands pavillons auriculaires captent et concentrent les sons faibles.','Microphone','IMP34DT05','Niveau sonore relatif','Le chant des oiseaux à l’aube est-il visible dans les mesures ?','Nuit','mic'),
- ('tortue','La tortue caouanne','À la naissance, les jeunes tortues rejoignent la mer de nuit en se dirigeant vers l’horizon le plus lumineux ; adultes, elles s’orientent grâce au champ magnétique terrestre.','Magnétomètre et lumière','LIS2MDL · APDS-9960','Direction (°) et éclairement','La nuit, vers où la lumière artificielle attirerait-elle une jeune tortue ?','Nuit','mag'),
+ ('tortue','La tortue caouanne','À la naissance, les jeunes tortues rejoignent la mer de nuit en se dirigeant vers l’horizon le plus lumineux ; adultes, elles s’orientent grâce au champ magnétique terrestre.','Magnétomètre et lumière','LIS2MDL · APDS-9960 (V1a, V1b)','Direction (°) et éclairement','La nuit, vers où la lumière artificielle attirerait-elle une jeune tortue ?','Nuit','mag'),
 ]
 IDX={a[0]:a for a in A}
 def logo(s=40):
@@ -310,6 +310,7 @@ h3.sub.c{text-align:left;margin:44px 0 16px;font-size:1.3rem}
 .crea{background:transparent;padding:0}
 .cico{background:var(--card)}
 .x-concl,.teach2{text-align:left;margin-left:0;max-width:92ch;padding-left:0}
+.teach2+.cards{margin-top:28px}
 .wpills ul{justify-content:flex-start}
 .example .hypo{background:#fff}
 #rainette .example{padding-top:0}
@@ -469,6 +470,7 @@ html=f'''<!doctype html>
 <section id="sentinelles" class="bg-cool"><div class="wrap">
 <div class="sec-head full"><p class="kicker">Les sentinelles</p><h2>Six animaux <b>pour commencer</b></h2><hr class="rule">
 <p>Six animaux composeront la première vague du Bestiaire. Chacun ouvrira une porte d’entrée vers une question d’étude correspondant au programme du cycle 3 : voir dans la pénombre, percevoir un son faible, distinguer des couleurs, rechercher l’humidité, réguler sa température ou estimer une distance.</p><p>Pour les enfants, les animaux donneront un visage et une histoire à des grandeurs parfois abstraites. Plutôt que de découvrir une simple liste de capteurs, ils suivront neuf manières de percevoir le monde, choisiront leur sentinelle et chercheront à comprendre ce qu’elle révèle de leur propre environnement. Cette approche favorisera la curiosité, la mémorisation et l’envie d’expérimenter.</p></div>
+<p class="teach2"><b>Avec une carte V1c</b> La STeaMi V1c, seule version diffusée aujourd’hui, mesure la température, l’humidité et la pression avec un même capteur, le BME280. Elle n’a pas de capteur de lumière ni de couleur : l’APDS-9960 n’équipe que les V1a et V1b. Avec une V1c, l’abeille, la chouette et la mesure de lumière de la tortue caouanne ne sont donc pas réalisables avec les seuls capteurs de la carte, pas plus que l’exemple « Nos nuits sont-elles vraiment noires ? » et la courbe de lumière de l’exemple de la rainette.</p>
 <div class="cards">{''.join(card(a) for a in A if a[0] in CORE)}</div>
 <h3 class="sub c">D’autres animaux pourront rejoindre le bestiaire</h3>
 <div class="cards">{''.join(card(a) for a in A if a[0] not in CORE)}</div>

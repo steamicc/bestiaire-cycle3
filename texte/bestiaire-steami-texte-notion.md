@@ -82,13 +82,15 @@ Six animaux composeront la première vague du Bestiaire. Chacun ouvrira une port
 
 Pour les enfants, les animaux donneront un visage et une histoire à des grandeurs parfois abstraites. Plutôt que de découvrir une simple liste de capteurs, ils suivront neuf manières de percevoir le monde, choisiront leur sentinelle et chercheront à comprendre ce qu’elle révèle de leur propre environnement. Cette approche favorisera la curiosité, la mémorisation et l’envie d’expérimenter.
 
+Avec une carte V1c La STeaMi V1c, seule version diffusée aujourd’hui, mesure la température, l’humidité et la pression avec un même capteur, le BME280. Elle n’a pas de capteur de lumière ni de couleur : l’APDS-9960 n’équipe que les V1a et V1b. Avec une V1c, l’abeille, la chouette et la mesure de lumière de la tortue caouanne ne sont donc pas réalisables avec les seuls capteurs de la carte, pas plus que l’exemple « Nos nuits sont-elles vraiment noires ? » et la courbe de lumière de l’exemple de la rainette.
+
 ### D’autres animaux pourront rejoindre le bestiaire
 
 ### L’abeille (jour)
 
 Elle perçoit l’ultraviolet, le bleu et le vert, mais ne distingue pas le rouge.
 
-- **Capteur** : Couleur APDS-9960
+- **Capteur** : Couleur APDS-9960 (V1a, V1b)
 - **Grandeur** : Composantes rouge, verte et bleue
 - **Question** : Peut-on apprendre à la carte à reconnaître les couleurs des fleurs qu’une abeille visiterait ?
 
@@ -96,7 +98,7 @@ Elle perçoit l’ultraviolet, le bleu et le vert, mais ne distingue pas le roug
 
 Ectotherme, il se chauffe au soleil sur les pierres ; la température du nid détermine le sexe des petits.
 
-- **Capteur** : Température WSEN-HIDS
+- **Capteur** : Température BME280
 - **Grandeur** : Température (°C)
 - **Question** : Quels sols de la cour gardent la chaleur du soleil la nuit ?
 
@@ -104,7 +106,7 @@ Ectotherme, il se chauffe au soleil sur les pierres ; la température du nid dé
 
 Sa vision est adaptée à la très faible lumière : elle chasse au crépuscule et la nuit.
 
-- **Capteur** : Lumière APDS-9960
+- **Capteur** : Lumière APDS-9960 (V1a, V1b)
 - **Grandeur** : Éclairement
 - **Question** : À quelle heure la nuit commence-t-elle réellement ?
 
@@ -112,7 +114,7 @@ Sa vision est adaptée à la très faible lumière : elle chasse au crépuscule 
 
 Sa peau perméable doit rester humide ; elle est active par les nuits humides.
 
-- **Capteur** : Humidité WSEN-HIDS
+- **Capteur** : Humidité BME280
 - **Grandeur** : Humidité relative (%)
 - **Question** : L’air est-il plus humide la nuit que le jour ?
 
@@ -136,7 +138,7 @@ Ses très grands pavillons auriculaires captent et concentrent les sons faibles.
 
 Il vit presque toujours en vol et contourne les dépressions orageuses.
 
-- **Capteur** : Pression atmosphérique WSEN-PADS
+- **Capteur** : Pression atmosphérique BME280
 - **Grandeur** : Pression (hPa)
 - **Question** : La pression baisse-t-elle avant un orage ?
 
@@ -152,7 +154,7 @@ Son oreille interne perçoit la gravité et les rotations : c’est le réflexe 
 
 À la naissance, les jeunes tortues rejoignent la mer de nuit en se dirigeant vers l’horizon le plus lumineux ; adultes, elles s’orientent grâce au champ magnétique terrestre.
 
-- **Capteur** : Magnétomètre et lumière LIS2MDL · APDS-9960
+- **Capteur** : Magnétomètre et lumière LIS2MDL · APDS-9960 (V1a, V1b)
 - **Grandeur** : Direction (°) et éclairement
 - **Question** : La nuit, vers où la lumière artificielle attirerait-elle une jeune tortue ?
 
