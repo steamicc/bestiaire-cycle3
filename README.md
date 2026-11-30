@@ -110,3 +110,20 @@ et le programmer.
 
 Projet porté par le [L.A.B — Laboratoire d'Aix-périmentation et de Bidouille](https://labaixbidouille.fr),
 dans le cadre du programme I-NOVMICRO. Carte STeaMi : [steamicc](https://github.com/steamicc).
+
+## Licences
+
+Le dépôt partage deux licences, comme le reste des projets STeaMi :
+
+| Contenu | Licence | Fichier |
+|---|---|---|
+| Textes, présentation et illustrations : le texte de `index.html` et de `texte/`, les illustrations et schémas générés, `favicon.svg` et `favicon-180.png` | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr), comme le [wiki STeaMi](https://wiki.steami.cc) | [`LICENSE-CC-BY-SA-4.0`](LICENSE-CC-BY-SA-4.0) |
+| Code : la structure, les styles et le script de `index.html`, les scripts Python de `presentation/generateur/` | [GPL v3 ou ultérieure](https://www.gnu.org/licenses/gpl-3.0.html) (`GPL-3.0-or-later`), comme les bibliothèques STeaMi | [`LICENSE`](LICENSE) |
+
+Éléments de tiers, qui gardent leur licence :
+
+- les positions des capteurs viennent des fichiers de fabrication du dépôt
+  [steami-reference-design](https://github.com/steamicc/steami-reference-design), sous licence BSD 2-Clause ;
+  l'origine du contour de la carte (`presentation/generateur/steami_outline.txt`) reste à confirmer ;
+- les polices League Spartan et Roboto ne sont pas dans le dépôt : la page les charge depuis Google Fonts,
+  sous leurs propres licences.
