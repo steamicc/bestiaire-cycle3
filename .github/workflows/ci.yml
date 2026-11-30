@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # Validateur HTML du W3C (Nu Html Checker), version exacte.
+  VNU_VERSION: "26.11.14"
+
+jobs:
+  # Nom de job stable : c'est le contexte exigé par les règles du dépôt.
+  check:
+    name: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12.16"
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22.23.5"
+
+      - name: Régénérer la page et l'export Markdown
+        working-directory: presentation/generateur
+        run: |
+          python site.py
+          python export_md.py
+
+      - name: Vérifier que index.html et texte/ sont à jour
+        run: |
+          if ! git diff --exit-code -- index.html texte/; then
+            echo "::error::index.html ou texte/ diffère de la sortie du générateur : lancer site.py et export_md.py, puis commiter."
+            exit 1
+          fi
+
+      - name: Valider le HTML (vnu)
+        run: |
+          npm install --silent --no-save --prefix "$RUNNER_TEMP/vnu" "vnu-jar@${VNU_VERSION}"
+          java -version
+          java -jar "$RUNNER_TEMP/vnu/node_modules/vnu-jar/build/dist/vnu.jar" --also-check-svg index.html
+
+      - name: Vérifier les liens internes et les fichiers référencés
+        run: python .github/scripts/verifier_liens.py

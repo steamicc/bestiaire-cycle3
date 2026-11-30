@@ -79,9 +79,13 @@ dépendance à installer (Python 3 suffit).
 
 ```bash
 cd presentation/generateur
-python3 site.py        # produit la page
-python3 export_md.py   # produit l'export Markdown
+python3 site.py        # produit la page (index.html)
+python3 export_md.py   # produit l'export Markdown (texte/)
 ```
+
+La CI régénère les deux fichiers à chaque PR et échoue s'ils diffèrent de ceux du dépôt : après une
+modification des scripts, commiter aussi `index.html` et `texte/`. Elle valide aussi le HTML (Nu Html
+Checker du W3C) et vérifie les liens internes et les fichiers référencés.
 
 La page est autonome : un seul fichier HTML, avec toutes ses illustrations en SVG.
 Seules les polices sont chargées depuis Google Fonts.

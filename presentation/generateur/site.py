@@ -4,7 +4,7 @@ exec(open('stations_addon.py').read())
 exec(open('sensors_addon.py').read())
 exec(open('cross_addon.py').read())
 exec(open('crea_addon.py').read())
-import math
+import math, os, re
 ST={'cit':('#4452C4','#D9E1FF','Citoyenneté et données'),'env':('#1E8F4E','#CDF3D6','Environnement et Bien-être'),
     'mob':('#D24A45','#FFD9D2','Mobilité et Transport'),'ene':('#E0A92B','#FFEAA8','Énergie et confort thermique'),'ia':('#A3259B','#F8D5F3','Intelligence Artificielle')}
 A=[ # six sentinelles de départ — clé, nom, trait, capteur, ref, grandeur, question, période, clé capteur
@@ -537,5 +537,27 @@ html=f'''<!doctype html>
 <a class="totop" href="#top" aria-label="Retour en haut de page"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 5 L5 12 M12 5 L19 12 M12 5 V20" fill="none" stroke="#1A1A1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <script>(function(){{var b=document.querySelector('.totop');function f(){{b.classList.toggle('show',window.scrollY>500)}}window.addEventListener('scroll',f,{{passive:true}});f();b.addEventListener('click',function(e){{e.preventDefault();var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({{top:0,behavior:r?'auto':'smooth'}});history.replaceState(null,'',location.pathname);}});}})();</script>
 </body></html>'''
-open('/home/manon/Documents/09_Inovmicro/01_STeaMi_Ressources_pedagogiques/Bestiaire/bestiaire-steami-presentation.html','w').write(html)
+def ids_uniques(page):
+    """Renomme les id répétés : une illustration réutilisée redéfinit ses clipPath et dégradés.
+
+    Chaque illustration définit ses id avant de s'en servir : une référence (url(#…), href="#…")
+    vise donc la dernière définition rencontrée.
+    """
+    tous=set(re.findall(r'\bid="([^"]+)"',page)); vus=set(); courant={}
+    def renomme(m):
+        if m.group('id'):
+            i=m.group('id')
+            if i in vus:
+                n=2
+                while f'{i}-{n}' in tous: n+=1
+                tous.add(f'{i}-{n}'); courant[i]=f'{i}-{n}'
+            else:
+                vus.add(i); courant[i]=i
+            return f'id="{courant[i]}"'
+        if m.group('url'): return f'url(#{courant.get(m.group("url"),m.group("url"))})'
+        return f'href="#{courant.get(m.group("href"),m.group("href"))}"'
+    return re.sub(r'\bid="(?P<id>[^"]+)"|url\(#(?P<url>[^)]+)\)|href="#(?P<href>[^"]+)"',renomme,page)
+html=ids_uniques(html)
+# La page publiée par GitHub Pages, à la racine du dépôt.
+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','index.html'),'w').write(html)
 print(len(html))
