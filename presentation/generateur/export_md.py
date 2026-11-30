@@ -1,7 +1,7 @@
 # Régénère l'export Markdown (Notion) à partir de la page produite par site.py
 import re, html, os
-F=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','bestiaire-steami-presentation.html')
-OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','bestiaire-steami-texte-notion.md')
+F=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','index.html')
+OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','texte','bestiaire-steami-texte-notion.md')
 src=open(F).read(); body=src[src.index('<body>'):]
 body=re.sub(r'<svg.*?</svg>','',body,flags=re.S)
 body=re.sub(r'<script.*?</script>','',body,flags=re.S)

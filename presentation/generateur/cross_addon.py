@@ -80,7 +80,7 @@ def ex_cards():
         link={'chouette':'Lumière la nuit','fennec':'Bruit','crocodile':'Chaleur'}[ks[0]]
         col={'chouette':SENS['lum'][0],'fennec':SENS['mic'][0],'crocodile':SENS['hts'][0]}[ks[0]]
         o+=(f'<article class="xcard"><div class="xpair"><span class="med big">'+I[ks[0]]+f'</span><span class="xlink" style="--c:{col}">{link}</span><span class="med big">'+I[ks[1]]+'</span></div>'
-            f'<h4 class="xq">{q}</h4><p class="xsub">{sub}</p>'
+            f'<h3 class="xq">{q}</h3><p class="xsub">{sub}</p>'
             f'<ol class="xline"><li style="--d:#7B55D6"><b>Observer le vivant</b><span>{obs}</span></li>'
             f'<li style="--d:#2F8FE0"><b>Mesurer</b><div class="chips">{chips}</div><span>{mes}</span></li>'
             f'<li style="--d:#E8703A"><b>Pour nous</b><span>{nous}</span></li></ol></article>')
