@@ -35,6 +35,11 @@ jobs:
         with:
           node-version: "22.23.5"
 
+      - name: Lint Python (ruff)
+        run: |
+          python -m pip install ruff==0.17.6
+          ruff check --output-format=github .
+
       - name: Régénérer la page et l'export Markdown
         working-directory: presentation/generateur
         run: |

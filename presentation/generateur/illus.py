@@ -1,4 +1,3 @@
-import math
 Y='#F7D117'
 def face(cx,cy,r,kind='arc',ring='#E9ECEE'):
     o=f'<circle cx="{cx}" cy="{cy}" r="{r*1.16:.1f}" fill="{ring}"/><circle cx="{cx}" cy="{cy}" r="{r}" fill="#101214"/>'

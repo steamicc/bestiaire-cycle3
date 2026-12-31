@@ -401,7 +401,7 @@ footer b{color:var(--gold)} footer small{color:#B9BEC2;display:block;margin-top:
 @media (max-width:620px){.grid8{grid-template-columns:1fr} .phases{grid-template-columns:1fr} .regards,.steps8{grid-template-columns:1fr} .creas{grid-template-columns:1fr} .qgrid{grid-template-columns:1fr} .wrap{padding-inline:16px} section{padding-block:52px} .steps4{grid-template-columns:1fr} .example{grid-template-columns:1fr} .example dl{grid-template-columns:1fr} .frise{height:130px} .frise .med{width:40px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 '''
-hypo=f'''<svg viewBox="0 0 420 150" role="img" aria-label="Allure attendue selon l’hypothèse : humidité plus forte la nuit, plus faible le jour">
+hypo='''<svg viewBox="0 0 420 150" role="img" aria-label="Allure attendue selon l’hypothèse : humidité plus forte la nuit, plus faible le jour">
 <rect x="30" y="8" width="96" height="112" fill="#1F2455" opacity=".13"/><rect x="324" y="8" width="90" height="112" fill="#1F2455" opacity=".13"/>
 <line x1="30" y1="120" x2="414" y2="120" stroke="#1A1A1A" stroke-width="1.4"/><line x1="30" y1="8" x2="30" y2="120" stroke="#1A1A1A" stroke-width="1.4"/>
 <path d="M30 38 C86 34 118 40 150 70 C190 104 262 106 296 74 C318 52 340 40 414 38" fill="none" stroke="#7B55D6" stroke-width="3" stroke-dasharray="7 5"/>
@@ -509,7 +509,7 @@ html=f'''<!doctype html>
 <section id="programme" class="bg-warm"><div class="wrap">
 <div class="sec-head"><p class="kicker">Programme de cycle 3</p><h2>Ancrage dans <b>le programme</b></h2><hr class="rule">
 <p>Le bestiaire s’appuie sur le programme de sciences et technologie du cycle 3 (BO n° 24 du 11 juin 2026).</p></div>
-<div class="prog2">{''.join(f'<div class="pcard" style="--pc:{col}"><div class="phead"><span>{cl}</span></div><ul>'+''.join(f'<li><span class="pm">'+''.join(med(k) for k in ks)+f'</span><div><b>{n}</b><span>{d}</span></div></li>' for n,d,ks in items)+'</ul></div>' for cl,(col,items) in PROG2.items())}</div>
+<div class="prog2">{''.join(f'<div class="pcard" style="--pc:{col}"><div class="phead"><span>{cl}</span></div><ul>'+''.join('<li><span class="pm">'+''.join(med(k) for k in ks)+f'</span><div><b>{n}</b><span>{d}</span></div></li>' for n,d,ks in items)+'</ul></div>' for cl,(col,items) in PROG2.items())}</div>
 <details class="official"><summary>Voir les objectifs officiels cités</summary>
 <div class="prog">{''.join(f'<div class="pcol"><h3>{cl}</h3>'+''.join(f'<article class="pitem"><p class="dom">{d}</p><blockquote>« {q} »</blockquote></article>' for d,q,l in items)+'</div>' for cl,items in PROG.items())}</div></details>
 </div></section>

@@ -23,9 +23,9 @@ bx,by,bw,bh=BAT
 carte_g=(f'<g transform="translate({LX["carte"]} {OY})"><rect x="{bx-30}" y="{by+10}" width="{bw}" height="{bh}" rx="6" fill="#7B55D6" stroke="{LINE}" stroke-width="1.2"/>'
        f'<g transform="translate({BX} {BY}) scale({K})"><path d="{OUTLINE}" fill="#141414" stroke="{LINE}" stroke-width=".8"/>'
        + ''.join(f'<circle cx="{30.55+28*math.cos(math.radians(a)):.2f}" cy="{30.65-28*math.sin(math.radians(a)):.2f}" r="2.5" fill="#E0B43A"/>' for a in (20,33,45,57,123,135,147,160)) +
-       f'<circle cx="30.55" cy="27.75" r="21" fill="#DADDE0"/><circle cx="30.55" cy="27.75" r="18.6" fill="#0B0B0B"/>'
-       f'<circle cx="23" cy="27.75" r="5.4" fill="#F7D117"/><circle cx="38.1" cy="27.75" r="5.4" fill="#F7D117"/><circle cx="23" cy="27.75" r="2.3" fill="#0B0B0B"/><circle cx="38.1" cy="27.75" r="2.3" fill="#0B0B0B"/>'
-       f'<rect x="42.6" y="10.8" width="3" height="2.2" fill="#b9a8e8"/><rect x="7" y="81.8" width="47" height="9.9" fill="#E0B43A"/></g></g>')
+       '<circle cx="30.55" cy="27.75" r="21" fill="#DADDE0"/><circle cx="30.55" cy="27.75" r="18.6" fill="#0B0B0B"/>'
+       '<circle cx="23" cy="27.75" r="5.4" fill="#F7D117"/><circle cx="38.1" cy="27.75" r="5.4" fill="#F7D117"/><circle cx="23" cy="27.75" r="2.3" fill="#0B0B0B"/><circle cx="38.1" cy="27.75" r="2.3" fill="#0B0B0B"/>'
+       '<rect x="42.6" y="10.8" width="3" height="2.2" fill="#b9a8e8"/><rect x="7" y="81.8" width="47" height="9.9" fill="#E0B43A"/></g></g>')
 guides=''
 for (x,y) in DOW:
     a=P('dos',x,y); c=P('fac',x,y)

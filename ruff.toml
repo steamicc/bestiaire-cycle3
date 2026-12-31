@@ -1,0 +1,12 @@
+# Configuration de ruff (version épinglée dans .github/workflows/ci.yml).
+# Erreurs réelles seulement : pas de règle de style, pas de format imposé.
+target-version = "py310"
+
+[lint]
+# F : pyflakes ; E9 : syntaxe ; B : pièges courants (bugbear).
+select = ["F", "E9", "B"]
+
+[lint.per-file-ignores]
+# site.py exécute les autres scripts dans son propre espace de noms (exec) :
+# leurs noms communs (I, SENS, med…) sont définis, mais ruff ne peut pas le voir.
+"presentation/generateur/*.py" = ["F821"]
