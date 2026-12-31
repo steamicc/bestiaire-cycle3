@@ -13,7 +13,6 @@ SENS={ # clé : (couleur, fond pâle, nom, référence, face, x, y) — palette 
 }
 USES={'lum':['abeille','chouette','tortue'],'pres':['martinet'],'dist':['chauvesouris'],'mic':['fennec'],'hts':['crocodile','rainette'],'imu':['chat'],'mag':['tortue']}
 def board_view(face,k=3.0):
-    import math
     Fx=lambda x,y:(round((x+30.55)*k,1) if face=='avant' else round((30.55-x)*k,1), round((30.65-y)*k,1))
     W,H=61.1*k,91.73*k
     tr='' if face=='avant' else f' transform="translate({W} 0) scale(-1 1)"'

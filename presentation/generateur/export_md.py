@@ -14,7 +14,7 @@ def T(x):
 def find(pat,s,flags=re.S):
     m=re.search(pat,s,flags); return T(m.group(1)) if m else ''
 L=[]
-for tag,attrs,sec in re.findall(r'<(header|section)([^>]*)>(.*?)</\1>',body,flags=re.S):
+for tag,_attrs,sec in re.findall(r'<(header|section)([^>]*)>(.*?)</\1>',body,flags=re.S):
     kick=find(r'<p class="kicker[^"]*">(.*?)</p>',sec)
     if tag=='header':
         facts=re.search(r'<div class="facts">(.*?)</div>',sec,re.S)

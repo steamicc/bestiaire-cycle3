@@ -7,7 +7,7 @@ def hub_svg():
     W=H=780; cx=cy=390; n=len(HUB); rin,rout,rmed,rlab=150,236,193,300; gap=2.2
     def pt(r,a): return (cx+r*math.cos(math.radians(a)), cy+r*math.sin(math.radians(a)))
     o=f'<circle cx="{cx}" cy="{cy}" r="{rout+14}" fill="#F6F7F9"/>'
-    for i,(k,sk,lab) in enumerate(HUB):
+    for i,(_k,sk,_lab) in enumerate(HUB):
         a0=-90-180/n+i*360/n+gap; a1=a0+360/n-2*gap
         p1,p2,p3,p4=pt(rout,a0),pt(rout,a1),pt(rin,a1),pt(rin,a0)
         o+=(f'<path d="M{p1[0]:.1f} {p1[1]:.1f} A{rout} {rout} 0 0 1 {p2[0]:.1f} {p2[1]:.1f} L{p3[0]:.1f} {p3[1]:.1f} A{rin} {rin} 0 0 0 {p4[0]:.1f} {p4[1]:.1f} Z" '
@@ -41,9 +41,9 @@ ENQ=[(['chouette','kid_sleep'],[('Lumière','lum')],'Nos nuits sont-elles vraime
        ('Le crocodile alterne exposition au soleil et recherche d’ombre pour réguler sa température.','Les sentinelles comparent le bitume, l’herbe, l’ombre et la proximité des murs.','Comparer la chaleur ressentie aux mesures et imaginer des aménagements pour améliorer le confort d’été.'),'Le crocodile · Microclimats')]
 def tree_html():
     cards=''
-    for i,(ks,ms,q,(obs,mes,nous),*_) in enumerate(ENQ,1):
+    for ks,ms,q,(obs,mes,nous),*_ in ENQ:
         chips=''.join(f'<span class="mchip" style="--c:{SENS[sk][0]}">{m}</span>' for m,sk in ms)
-        cards+=(f'<article class="enq"><div class="ehead"><span class="pm">'+''.join(med(k) for k in ks)+
+        cards+=('<article class="enq"><div class="ehead"><span class="pm">'+''.join(med(k) for k in ks)+
                 f'</span><h4>{q}</h4></div><ol class="steps3"><li><b>Observer le vivant</b><span>{obs}</span></li><li><b>Mesurer</b><div class="chips">{chips}</div><span>{mes}</span></li><li><b>Pour nous</b><span>{nous}</span></li></ol></article>')
     return (f'<div class="tree"><p class="etag pex">Par exemple</p>'
             f'<div class="t-branches">{cards}</div><div class="t-join"></div>'
@@ -55,7 +55,7 @@ QUESTIONS={'chouette':'À quelle heure la nuit commence-t-elle réellement ?','r
  'crocodile':'Quels sols de la cour gardent la chaleur du soleil la nuit ?','abeille':'La couleur de la lumière change-t-elle du matin au soir ?'}
 def qgrid_html():
     o=''
-    for k,sk,lab in HUB:
+    for k,sk,_lab in HUB:
         c=SENS[sk][0]
         o+=(f'<article class="qcard" style="--c:{c}"><span class="med">{I[k]}</span><div><span class="mchip">Capteur : {IDX[k][3].lower()}</span>'
             f'<p>{QUESTIONS[k]}</p></div></article>')
@@ -79,7 +79,7 @@ def ex_cards():
         chips=''.join(f'<span class="mchip" style="--c:{SENS[sk][0]}">{m}</span>' for m,sk in ms)
         link={'chouette':'Lumière la nuit','fennec':'Bruit','crocodile':'Chaleur'}[ks[0]]
         col={'chouette':SENS['lum'][0],'fennec':SENS['mic'][0],'crocodile':SENS['hts'][0]}[ks[0]]
-        o+=(f'<article class="xcard"><div class="xpair"><span class="med big">'+I[ks[0]]+f'</span><span class="xlink" style="--c:{col}">{link}</span><span class="med big">'+I[ks[1]]+'</span></div>'
+        o+=('<article class="xcard"><div class="xpair"><span class="med big">'+I[ks[0]]+f'</span><span class="xlink" style="--c:{col}">{link}</span><span class="med big">'+I[ks[1]]+'</span></div>'
             f'<h3 class="xq">{q}</h3><p class="xsub">{sub}</p>'
             f'<ol class="xline"><li style="--d:#7B55D6"><b>Observer le vivant</b><span>{obs}</span></li>'
             f'<li style="--d:#2F8FE0"><b>Mesurer</b><div class="chips">{chips}</div><span>{mes}</span></li>'
