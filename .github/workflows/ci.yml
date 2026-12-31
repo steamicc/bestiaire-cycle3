@@ -17,7 +17,6 @@ env:
   VNU_VERSION: "26.11.14"
 
 jobs:
-  # Nom de job stable : c'est le contexte exigé par les règles du dépôt.
   lint:
     name: lint
     runs-on: ubuntu-24.04
@@ -67,3 +66,18 @@ jobs:
 
       - name: Vérifier les liens internes et les fichiers référencés
         run: python .github/scripts/verifier_liens.py
+
+  # Vert si tous les autres jobs du workflow le sont. Check exigé : ne pas le renommer.
+  ci-ok:
+    name: ci-ok
+    needs: [lint]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Lire le résultat des autres jobs
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          jq -r 'to_entries[] | "\(.key): \(.value.result)"' <<< "$RESULTS"
+          jq -e 'all(.[]; .result == "success")' <<< "$RESULTS"
