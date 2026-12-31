@@ -18,8 +18,8 @@ env:
 
 jobs:
   # Nom de job stable : c'est le contexte exigé par les règles du dépôt.
-  check:
-    name: check
+  lint:
+    name: lint
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
